@@ -36,8 +36,7 @@ export PATH="${portable_ruby_bindir}:${PATH}"
 ## Build
 
 ```bash
-cd Library/Homebrew/rust/brew-rs
-rake build
+./bin/brew vendor-install brew-rs
 ```
 
 ## Enable
@@ -58,19 +57,20 @@ prints a handoff warning before delegating back to Ruby.
 
 ```bash
 cd Library/Homebrew/rust/brew-rs
-rake check
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
 ```
 
 ## Homebrew Checks
 
 ```bash
-HOMEBREW_NO_AUTO_UPDATE=1 ./bin/brew tests --only=cmd/brew_rs --no-parallel
 HOMEBREW_NO_AUTO_UPDATE=1 ./bin/brew typecheck
 HOMEBREW_NO_AUTO_UPDATE=1 ./bin/brew lgtm
 ```
 
-The `cmd/brew_rs` integration spec is intentionally small because integration
-tests are slow. It currently covers the Rust-owned `search` and `list` flows.
+The Rust frontend tests now live in the `brew-rs` crate and the dedicated
+`brew-rs` GitHub Actions workflow instead of `brew tests`.
 
 ## Benchmark
 

@@ -75,27 +75,31 @@ jobs:
           echo "${portable_ruby_bindir}" >> "${GITHUB_PATH}"
 
       - name: Build brew-rs
-        working-directory: Library/Homebrew/rust/brew-rs
-        run: rake build
+        run: ./bin/brew vendor-install brew-rs
 
       - name: Check brew-rs formatting
         working-directory: Library/Homebrew/rust/brew-rs
-        run: rake fmt
+        run: cargo fmt --check
 
       - name: Lint brew-rs
         working-directory: Library/Homebrew/rust/brew-rs
-        run: rake clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
 
       - name: Test brew-rs crate
         working-directory: Library/Homebrew/rust/brew-rs
-        run: rake test
-
-      - name: Run brew-rs integration tests
-        run: ./bin/brew tests --only=cmd/brew_rs --no-parallel
+        run: cargo test --locked
 
       - name: Benchmark brew-rs
         working-directory: Library/Homebrew/rust/brew-rs
-        run: rake benchmark
+        run: rake benchmark:check
+
+      - name: Upload brew-rs benchmark results
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: brew-rs-benchmarks-${{ runner.os }}-${{ runner.arch }}
+          path: Library/Homebrew/rust/brew-rs/benchmark-results
+          if-no-files-found: ignore
 
       - name: Stage brew-rs into default-prefix Homebrew
         env:

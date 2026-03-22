@@ -7,10 +7,10 @@
 - Respect existing Homebrew cache, Cellar, Caskroom, logs, temp, and metadata paths.
 - Keep Rust command entrypoints in `src/commands/` with one file per command where practical.
 - Before running `rake`, prepend `Library/Homebrew/vendor/portable-ruby/current/bin` to `PATH` and install `rake` there if it is missing.
-- Run tasks from `Library/Homebrew/rust/brew-rs` with `rake ...`.
-- Use `rake build` to vendor the binary locally.
-- Use `rake check` for Rust formatting, lint, and Rust tests.
+- Run `./bin/brew vendor-install brew-rs` to vendor the binary locally.
+- Run `cargo fmt --check`, `cargo clippy --all-targets --locked -- -D warnings`, and `cargo test --locked` from `Library/Homebrew/rust/brew-rs`.
 - Use `BREW_RS_STAGE_REPOSITORY=/path/to/Homebrew rake stage` to stage into another checkout.
 - Use `rake benchmark` for Ruby vs Rust benchmarks.
+- Use `rake benchmark:check` for the CI benchmark gate.
 - Run `./bin/brew typecheck` and `./bin/brew lgtm` for repo-wide verification.
 - Outside the default prefix, benchmarks should cover read commands and skip mutating commands.
